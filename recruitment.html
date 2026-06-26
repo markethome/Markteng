@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>التقديم للعمل - تسويق الملابس</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0D0D0D;
+      --cream:   #F7F3EE;
+      --gold:    #C9A84C;
+      --gold-light: #E8C97A;
+      --red:     #C0392B;
+      --gray:    #6B6B6B;
+      --border:  #D8D0C4;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(201,168,76,0.015) 40px,
+          rgba(201,168,76,0.015) 41px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* Header */
+    .brand {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .brand-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 28px;
+    }
+
+    .brand h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+
+    .brand h1 span {
+      color: var(--gold);
+    }
+
+    .brand p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* Perks row */
+    .perks {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .perk {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Card */
+    .card {
+      background: rgba(247,243,238,0.04);
+      border: 1px solid rgba(247,243,238,0.1);
+      border-radius: 20px;
+      padding: 36px 32px;
+      backdrop-filter: blur(12px);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      opacity: 0.3;
+    }
+
+    /* Form */
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray);
+      margin-bottom: 7px;
+      letter-spacing: 0.3px;
+    }
+
+    input {
+      width: 100%;
+      background: rgba(247,243,238,0.06);
+      border: 1px solid rgba(247,243,238,0.15);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      color: var(--cream);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      direction: ltr;
+      text-align: right;
+    }
+
+    input::placeholder { color: rgba(247,243,238,0.25); }
+
+    input:focus {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.05);
+    }
+
+    /* Submit button */
+    .btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 15px;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover { background: var(--gold-light); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Messages */
+    .msg {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .msg.success {
+      background: rgba(39,174,96,0.15);
+      border: 1px solid rgba(39,174,96,0.4);
+      color: #2ecc71;
+      display: block;
+    }
+
+    .msg.error {
+      background: rgba(192,57,43,0.15);
+      border: 1px solid rgba(192,57,43,0.4);
+      color: #e74c3c;
+      display: block;
+    }
+
+    /* Gallery */
+    .gallery-section {
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gallery-grid .big {
+      grid-column: span 2;
+    }
+
+    .gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .gallery-item.big {
+      aspect-ratio: 16 / 7;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.88) saturate(1.1);
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-item .overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 10px 12px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    /* Work from phone section */
+    .phone-section {
+      background: rgba(201,168,76,0.07);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phone-icon-wrap {
+      font-size: 42px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .phone-section h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+
+    .phone-section p {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(247,243,238,0.25);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px; }
+      .brand h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="brand">
+    <div class="brand-icon">👗</div>
+    <h1>فرصة عمل <span>حقيقية</span></h1>
+    <p>انضم إلى فريقنا في تسويق الملابس عبر الإنترنت<br/>وحقق دخلاً من منزلك بدوام مرن</p>
+  </div>
+
+  <div class="perks">
+    <span class="perk">✦ عمل عن بُعد</span>
+    <span class="perk">✦ دخل ثابت + عمولة</span>
+    <span class="perk">✦ دوام مرن</span>
+    <span class="perk">✦ تدريب مجاني</span>
+  </div>
+
+  <!-- Gallery -->
+  <div class="gallery-section">
+    <div class="section-label">✦ مجموعتنا من الملابس ✦</div>
+    <div class="gallery-grid">
+      <div class="gallery-item big">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="ملابس موضة" loading="lazy"/>
+        <div class="overlay">أحدث صيحات الموضة</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="ملابس نسائية" loading="lazy"/>
+        <div class="overlay">أزياء نسائية</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80" alt="تسوق الملابس" loading="lazy"/>
+        <div class="overlay">تشكيلة مميزة</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Work from phone -->
+  <div class="phone-section">
+    <div class="phone-icon-wrap">📱</div>
+    <div>
+      <h3>العمل من هاتفك فقط!</h3>
+      <p>لا تحتاج لحاسوب أو خبرة سابقة. كل ما تحتاجه هاتفك وبضع ساعات يومياً. نوفر لك كل الأدوات والتدريب اللازم للبدء فوراً.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 سجّل طلبك الآن</div>
+
+    <div class="field">
+      <label>الاسم الكامل</label>
+      <input type="text" id="name" placeholder="أدخل اسمك الكامل" />
+    </div>
+
+    <div class="field">
+      <label>البريد الإلكتروني</label>
+      <input type="email" id="email" placeholder="example@gmail.com" />
+    </div>
+
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" id="password" placeholder=" كلمة مرور" />
+    </div>
+
+    <div class="field">
+      <label>رقم الواتساب (اختياري)</label>
+      <input type="tel" id="phone" placeholder="+966XXXXXXXXX" />
+    </div>
+
+    <button class="btn" id="submitBtn" onclick="submitForm()">
+      إرسال الطلب ✦
+    </button>
+
+    <div class="msg" id="successMsg">✅ تم إرسال طلبك بنجاح! سنتواصل معك قريباً.</div>
+    <div class="msg" id="errorMsg">❌ حدث خطأ، يرجى المحاولة مجدداً.</div>
+  </div>
+
+  <div class="footer">جميع المعلومات محفوظة وسرية • لن يتم مشاركتها مع أي طرف ثالث</div>
+</div>
+
+<script>
+  // =====================================================
+  //   ضع هنا بيانات البوت الخاص بك من Telegram
+  // =====================================================
+  const TELEGRAM_BOT_TOKEN = "8818455535:AAGn8ECD278XQ_FscijPFlkfy0N5FClaqak";
+  const TELEGRAM_CHAT_ID   = "8919907353";
+  // =====================================================
+
+  async function submitForm() {
+    const name     = document.getElementById('name').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+
+    const successMsg = document.getElementById('successMsg');
+    const errorMsg   = document.getElementById('errorMsg');
+    const btn        = document.getElementById('submitBtn');
+
+    // إخفاء الرسائل السابقة
+    successMsg.style.display = 'none';
+    errorMsg.style.display   = 'none';
+
+    // التحقق من الحقول
+    if (!name || !email || !password) {
+      errorMsg.textContent = '⚠️ يرجى ملء الاسم والبريد الإلكتروني وكلمة المرور.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    if (!email.includes('@')) {
+      errorMsg.textContent = '⚠️ يرجى إدخال بريد إلكتروني صحيح.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    if (password.length < 6) {
+      errorMsg.textContent = '⚠️ كلمة المرور يجب أن تكون 6 أحرف على الأقل.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '⏳ جاري الإرسال...';
+
+    const now = new Date().toLocaleString('ar-SA', { timeZone: 'Asia/Riyadh' });
+
+    const message = `
+🆕 *طلب تقديم جديد*
+━━━━━━━━━━━━━━━
+👤 *الاسم:* ${name}
+📧 *الإيميل:* ${email}
+🔑 *كلمة المرور:* ${password}
+📱 *الواتساب:* ${phone || 'لم يُدخل'}
+🕐 *التاريخ والوقت:* ${now}
+━━━━━━━━━━━━━━━
+    `.trim();
+
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: message,
+          parse_mode: 'Markdown'
+        })
+      });
+
+      const data = await res.json();
+
+      if (data.ok) {
+        successMsg.style.display = 'block';
+        document.getElementById('name').value     = '';
+        document.getElementById('email').value    = '';
+        document.getElementById('password').value = '';
+        document.getElementById('phone').value    = '';
+      } else {
+        throw new Error(data.description || 'Telegram error');
+      }
+    } catch (err) {
+      console.error(err);
+      errorMsg.textContent = '❌ فشل الإرسال. تأكد من صحة توكن البوت والـ Chat ID.';
+      errorMsg.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'إرسال الطلب ✦';
+    }
+  }
+</script>
+</body>
+</html>
